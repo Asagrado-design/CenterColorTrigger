@@ -12,7 +12,7 @@ jobs:
       - name: Download code
         run: |
           git clone https://x-access-token:${{ github.token }}@https://github.com{{ github.repository }}.git .
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - name: Install dependencies
@@ -22,7 +22,7 @@ jobs:
         run: |
           pyinstaller --onefile --noconsole --name "CenterColorTrigger" main.py
       - name: Upload EXE
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: CenterColorTrigger-Windows
           path: dist/CenterColorTrigger.exe
